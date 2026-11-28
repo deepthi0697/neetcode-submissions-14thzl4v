@@ -1,0 +1,21 @@
+class Solution:
+    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
+        res = [0] * len(temperatures)
+        stack = []
+
+        # for i in range(len(temperatures)):
+        #     l = i+1
+        #     count = 0
+        #     while l<len(temperatures):
+        #         if temperatures[l] > temperatures[i]:
+        #             count = l - i
+        #             break
+        #         l+=1
+        #     res.append(count)
+
+        for i in range(len(temperatures)):
+            while stack and temperatures[i] > temperatures[stack[-1]]:
+                prev = stack.pop()
+                res[prev] = i- prev
+            stack.append(i)
+        return res
